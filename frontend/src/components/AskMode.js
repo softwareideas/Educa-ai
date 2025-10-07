@@ -17,6 +17,15 @@ const AskMode = () => {
   const { theme } = useTheme();
   const isDark = theme === 'dark';
 
+  // Auto-resize textarea
+  const adjustTextareaHeight = () => {
+    const textarea = inputRef.current;
+    if (textarea) {
+      textarea.style.height = 'auto';
+      textarea.style.height = Math.min(textarea.scrollHeight, 200) + 'px';
+    }
+  };
+
   const scrollToBottom = () => {
     messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
   };
@@ -47,6 +56,10 @@ const AskMode = () => {
 
     setMessages((prev) => [...prev, userMessage]);
     setInput('');
+    // Reset textarea height
+    if (inputRef.current) {
+      inputRef.current.style.height = 'auto';
+    }
     setIsLoading(true);
 
     try {
@@ -86,6 +99,8 @@ const AskMode = () => {
   const handleQuickQuestion = (question) => {
     setInput(question);
     inputRef.current?.focus();
+    // Adjust height after setting quick question
+    setTimeout(() => adjustTextareaHeight(), 0);
   };
 
   // Handle copy to clipboard
@@ -166,9 +181,9 @@ const AskMode = () => {
 
   return (
     <div className={`h-[calc(100vh-6rem)] w-full flex flex-col ${isDark ? 'bg-gray-900' : 'bg-transparent'} transition-colors duration-300`}>
-      <div className="w-full px-2 sm:px-4 lg:px-8 py-4 flex flex-col flex-1 overflow-hidden">
+      <div className="w-full px-[50px] py-4 flex flex-col flex-1 overflow-hidden">
         {/* Compact Mode Selector */}
-        <div className="mb-3 max-w-7xl mx-auto w-full flex-shrink-0">
+        <div className="mb-3 w-full flex-shrink-0">
           <div className={`inline-flex items-center space-x-1 ${isDark ? 'bg-gray-800 border-gray-700' : 'bg-white border-gray-200'} border rounded-lg p-1 shadow-sm`}>
           {modes.map((m) => {
             const Icon = m.icon;
@@ -203,107 +218,104 @@ const AskMode = () => {
               initial={{ opacity: 0, scale: 0.95 }}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ duration: 0.5 }}
-              className="flex items-center justify-center min-h-full py-4"
+              className="w-full"
             >
-              <div className={`max-w-4xl w-full text-center space-y-6 p-6 sm:p-8 md:p-10 ${isDark ? `${currentMode.darkBg} border ${currentMode.borderDark}` : `${currentMode.lightBg} border ${currentMode.borderLight}`} rounded-2xl shadow-lg`}>
+              <div className={`max-w-4xl mx-auto text-center space-y-4 p-6 ${isDark ? `${currentMode.darkBg} border ${currentMode.borderDark}` : `${currentMode.lightBg} border ${currentMode.borderLight}`} rounded-2xl shadow-lg`}>
               {/* Mode Icon */}
-              <div className={`inline-flex items-center justify-center w-20 h-20 ${currentMode.color} rounded-full shadow-xl`}>
-                {React.createElement(currentMode.icon, { className: "w-10 h-10 text-white" })}
+              <div className={`inline-flex items-center justify-center w-16 h-16 ${currentMode.color} rounded-full shadow-xl`}>
+                {React.createElement(currentMode.icon, { className: "w-8 h-8 text-white" })}
               </div>
 
               {/* Mode Title */}
               <div>
-                <h1 className={`text-4xl font-bold ${isDark ? 'text-white' : 'text-gray-900'} mb-2`}>
+                <h1 className={`text-3xl font-bold ${isDark ? 'text-white' : 'text-gray-900'} mb-1`}>
                   {currentMode.label} Mode
                 </h1>
-                <p className={`text-lg ${isDark ? 'text-gray-400' : 'text-gray-600'}`}>
+                <p className={`text-base ${isDark ? 'text-gray-400' : 'text-gray-600'}`}>
                   {currentMode.description}
                 </p>
               </div>
 
               {/* Mode-Specific Content */}
               {mode === 'general' && (
-                <div className={`space-y-4 ${isDark ? 'text-gray-300' : 'text-gray-700'}`}>
-                  <p className="text-lg font-semibold">📚 What I'll help you with:</p>
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-left">
-                    <div className={`p-4 ${isDark ? 'bg-gray-800/50' : 'bg-white/50'} rounded-lg`}>
-                      <div className="font-semibold mb-1">📖 Comprehensive Learning</div>
-                      <div className="text-sm">Detailed explanations of medical concepts</div>
+                <div className={`space-y-3 ${isDark ? 'text-gray-300' : 'text-gray-700'}`}>
+                  <p className="text-base font-semibold">📚 What I'll help you with:</p>
+                  <div className="grid grid-cols-2 gap-2 text-left">
+                    <div className={`p-3 ${isDark ? 'bg-gray-800/50' : 'bg-white/50'} rounded-lg`}>
+                      <div className="font-semibold text-sm mb-0.5">📖 Comprehensive Learning</div>
+                      <div className="text-xs">Detailed explanations</div>
                     </div>
-                    <div className={`p-4 ${isDark ? 'bg-gray-800/50' : 'bg-white/50'} rounded-lg`}>
-                      <div className="font-semibold mb-1">🧬 Advanced Concepts</div>
-                      <div className="text-sm">In-depth mechanisms and pathways</div>
+                    <div className={`p-3 ${isDark ? 'bg-gray-800/50' : 'bg-white/50'} rounded-lg`}>
+                      <div className="font-semibold text-sm mb-0.5">🧬 Advanced Concepts</div>
+                      <div className="text-xs">In-depth mechanisms</div>
                     </div>
-                    <div className={`p-4 ${isDark ? 'bg-gray-800/50' : 'bg-white/50'} rounded-lg`}>
-                      <div className="font-semibold mb-1">🏥 Clinical Correlations</div>
-                      <div className="text-sm">Real-world medical applications</div>
+                    <div className={`p-3 ${isDark ? 'bg-gray-800/50' : 'bg-white/50'} rounded-lg`}>
+                      <div className="font-semibold text-sm mb-0.5">🏥 Clinical Correlations</div>
+                      <div className="text-xs">Real-world applications</div>
                     </div>
-                    <div className={`p-4 ${isDark ? 'bg-gray-800/50' : 'bg-white/50'} rounded-lg`}>
-                      <div className="font-semibold mb-1">💡 Interesting Facts</div>
-                      <div className="text-sm">Fascinating medical trivia</div>
+                    <div className={`p-3 ${isDark ? 'bg-gray-800/50' : 'bg-white/50'} rounded-lg`}>
+                      <div className="font-semibold text-sm mb-0.5">💡 Interesting Facts</div>
+                      <div className="text-xs">Fascinating trivia</div>
                     </div>
                   </div>
-                  <p className="text-sm italic mt-4">Perfect for understanding medical concepts thoroughly!</p>
+                  <p className="text-xs italic">Perfect for understanding medical concepts thoroughly!</p>
                 </div>
               )}
 
               {mode === 'neet' && (
-                <div className={`space-y-4 ${isDark ? 'text-gray-300' : 'text-gray-700'}`}>
-                  <p className="text-lg font-semibold">🎯 NEET Exam Preparation:</p>
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-left">
-                    <div className={`p-4 ${isDark ? 'bg-gray-800/50' : 'bg-white/50'} rounded-lg`}>
-                      <div className="font-semibold mb-1">📚 70% NCERT Focus</div>
-                      <div className="text-sm">Class 11 & 12 Biology textbooks</div>
+                <div className={`space-y-3 ${isDark ? 'text-gray-300' : 'text-gray-700'}`}>
+                  <p className="text-base font-semibold">🎯 NEET Exam Preparation:</p>
+                  <div className="grid grid-cols-2 gap-2 text-left">
+                    <div className={`p-3 ${isDark ? 'bg-gray-800/50' : 'bg-white/50'} rounded-lg`}>
+                      <div className="font-semibold text-sm mb-0.5">📚 70% NCERT Focus</div>
+                      <div className="text-xs">Class 11 & 12 Biology</div>
                     </div>
-                    <div className={`p-4 ${isDark ? 'bg-gray-800/50' : 'bg-white/50'} rounded-lg`}>
-                      <div className="font-semibold mb-1">🎓 30% Exam Strategy</div>
-                      <div className="text-sm">NEET tips, tricks & patterns</div>
+                    <div className={`p-3 ${isDark ? 'bg-gray-800/50' : 'bg-white/50'} rounded-lg`}>
+                      <div className="font-semibold text-sm mb-0.5">🎓 30% Exam Strategy</div>
+                      <div className="text-xs">NEET tips & patterns</div>
                     </div>
-                    <div className={`p-4 ${isDark ? 'bg-gray-800/50' : 'bg-white/50'} rounded-lg`}>
-                      <div className="font-semibold mb-1">🧠 Memory Tricks</div>
-                      <div className="text-sm">Mnemonics and quick revision</div>
+                    <div className={`p-3 ${isDark ? 'bg-gray-800/50' : 'bg-white/50'} rounded-lg`}>
+                      <div className="font-semibold text-sm mb-0.5">🧠 Memory Tricks</div>
+                      <div className="text-xs">Mnemonics & revision</div>
                     </div>
-                    <div className={`p-4 ${isDark ? 'bg-gray-800/50' : 'bg-white/50'} rounded-lg`}>
-                      <div className="font-semibold mb-1">⚡ High-Yield Topics</div>
-                      <div className="text-sm">Frequently asked concepts</div>
+                    <div className={`p-3 ${isDark ? 'bg-gray-800/50' : 'bg-white/50'} rounded-lg`}>
+                      <div className="font-semibold text-sm mb-0.5">⚡ High-Yield Topics</div>
+                      <div className="text-xs">Frequently asked</div>
                     </div>
                   </div>
-                  <p className="text-sm italic mt-4">Your dedicated NEET preparation partner! 🏆</p>
+                  <p className="text-xs italic">Your dedicated NEET preparation partner! 🏆</p>
                 </div>
               )}
 
               {mode === 'exam' && (
-                <div className={`space-y-4 ${isDark ? 'text-gray-300' : 'text-gray-700'}`}>
-                  <p className="text-lg font-semibold">📝 Exam Success Strategy:</p>
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-left">
-                    <div className={`p-4 ${isDark ? 'bg-gray-800/50' : 'bg-white/50'} rounded-lg`}>
-                      <div className="font-semibold mb-1">🎯 High-Scoring Topics</div>
-                      <div className="text-sm">Focus on mark-worthy concepts</div>
+                <div className={`space-y-3 ${isDark ? 'text-gray-300' : 'text-gray-700'}`}>
+                  <p className="text-base font-semibold">📝 Exam Success Strategy:</p>
+                  <div className="grid grid-cols-2 gap-2 text-left">
+                    <div className={`p-3 ${isDark ? 'bg-gray-800/50' : 'bg-white/50'} rounded-lg`}>
+                      <div className="font-semibold text-sm mb-0.5">🎯 High-Scoring Topics</div>
+                      <div className="text-xs">Mark-worthy concepts</div>
                     </div>
-                    <div className={`p-4 ${isDark ? 'bg-gray-800/50' : 'bg-white/50'} rounded-lg`}>
-                      <div className="font-semibold mb-1">📊 Mark Distribution</div>
-                      <div className="text-sm">Strategic exam preparation</div>
+                    <div className={`p-3 ${isDark ? 'bg-gray-800/50' : 'bg-white/50'} rounded-lg`}>
+                      <div className="font-semibold text-sm mb-0.5">📊 Mark Distribution</div>
+                      <div className="text-xs">Strategic preparation</div>
                     </div>
-                    <div className={`p-4 ${isDark ? 'bg-gray-800/50' : 'bg-white/50'} rounded-lg`}>
-                      <div className="font-semibold mb-1">⏰ Time-Saving Tips</div>
-                      <div className="text-sm">Efficient learning shortcuts</div>
+                    <div className={`p-3 ${isDark ? 'bg-gray-800/50' : 'bg-white/50'} rounded-lg`}>
+                      <div className="font-semibold text-sm mb-0.5">⏰ Time-Saving Tips</div>
+                      <div className="text-xs">Efficient shortcuts</div>
                     </div>
-                    <div className={`p-4 ${isDark ? 'bg-gray-800/50' : 'bg-white/50'} rounded-lg`}>
-                      <div className="font-semibold mb-1">✅ Quick Revision</div>
-                      <div className="text-sm">Important points & formulas</div>
+                    <div className={`p-3 ${isDark ? 'bg-gray-800/50' : 'bg-white/50'} rounded-lg`}>
+                      <div className="font-semibold text-sm mb-0.5">✅ Quick Revision</div>
+                      <div className="text-xs">Points & formulas</div>
                     </div>
                   </div>
-                  <p className="text-sm italic mt-4">Maximize your marks with smart studying! 💯</p>
+                  <p className="text-xs italic">Maximize your marks with smart studying! 💯</p>
                 </div>
               )}
 
               {/* Call to Action */}
-              <div className={`pt-4 border-t ${isDark ? 'border-gray-700' : 'border-gray-200'}`}>
-                <p className={`text-base ${isDark ? 'text-gray-400' : 'text-gray-600'} mb-3`}>
-                  Ready to start learning?
-                </p>
-                <p className={`text-sm ${isDark ? 'text-gray-500' : 'text-gray-500'}`}>
-                  Type your question below or try one of the quick questions! 👇
+              <div className={`pt-3 border-t ${isDark ? 'border-gray-700' : 'border-gray-200'}`}>
+                <p className={`text-sm ${isDark ? 'text-gray-400' : 'text-gray-600'}`}>
+                  Ready to start learning? Type your question below! 👇
                 </p>
               </div>
             </div>
@@ -320,13 +332,13 @@ const AskMode = () => {
             className={`flex ${message.type === 'user' ? 'justify-end' : 'justify-start'}`}
           >
             <div
-              className={`flex items-start space-x-3 max-w-4xl ${
+              className={`flex items-start space-x-4 max-w-5xl ${
                 message.type === 'user' ? 'flex-row-reverse space-x-reverse' : ''
               }`}
             >
               {/* Avatar */}
               <div
-                className={`flex-shrink-0 w-9 h-9 rounded-full flex items-center justify-center shadow-lg ${
+                className={`flex-shrink-0 w-11 h-11 rounded-full flex items-center justify-center shadow-lg ${
                   message.type === 'user'
                     ? getUserGradient(message.mode || mode)
                     : message.isError
@@ -335,15 +347,15 @@ const AskMode = () => {
                 }`}
               >
                 {message.type === 'user' ? (
-                  <User className="w-5 h-5 text-white" />
+                  <User className="w-6 h-6 text-white" />
                 ) : (
-                  <Bot className="w-5 h-5 text-white" />
+                  <Bot className="w-6 h-6 text-white" />
                 )}
               </div>
 
               {/* Message Content */}
               <div
-                className={`flex-1 px-4 py-3 rounded-xl shadow-sm ${
+                className={`flex-1 px-5 py-4 rounded-xl shadow-sm ${
                   message.type === 'user'
                     ? `${getUserGradient(message.mode || mode)} text-white`
                     : message.isError
@@ -352,7 +364,7 @@ const AskMode = () => {
                 }`}
                 style={{ lineHeight: '1.7' }}
               >
-                <div className={`markdown-content text-sm leading-relaxed ${
+                <div className={`markdown-content text-base leading-relaxed ${
                   message.type === 'user' 
                     ? 'text-white' 
                     : isDark ? 'text-gray-200' : 'text-gray-800'
@@ -437,14 +449,14 @@ const AskMode = () => {
                 animate={{ opacity: 1 }}
                 className="flex justify-start"
               >
-                <div className="flex items-start space-x-3">
-                  <div className={`w-9 h-9 rounded-full ${currentMode.color} flex items-center justify-center shadow-lg`}>
-                    <Bot className="w-5 h-5 text-white" />
+                <div className="flex items-start space-x-4">
+                  <div className={`w-11 h-11 rounded-full ${currentMode.color} flex items-center justify-center shadow-lg`}>
+                    <Bot className="w-6 h-6 text-white" />
                   </div>
-                  <div className={`${isDark ? `${currentMode.darkBg} border ${currentMode.borderDark}` : `${currentMode.lightBg} border ${currentMode.borderLight}`} px-4 py-3 rounded-xl shadow-sm`}>
+                  <div className={`${isDark ? `${currentMode.darkBg} border ${currentMode.borderDark}` : `${currentMode.lightBg} border ${currentMode.borderLight}`} px-5 py-4 rounded-xl shadow-sm`}>
                     <div className={`flex items-center space-x-2 ${isDark ? 'text-gray-300' : 'text-gray-600'}`}>
-                      <Loader2 className="w-4 h-4 animate-spin" />
-                      <span className="text-sm">Thinking...</span>
+                      <Loader2 className="w-5 h-5 animate-spin" />
+                      <span className="text-base">Thinking...</span>
                     </div>
                   </div>
                 </div>
@@ -461,7 +473,7 @@ const AskMode = () => {
           <motion.div
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
-            className="mb-3 grid grid-cols-2 sm:grid-cols-4 gap-2 max-w-7xl mx-auto w-full flex-shrink-0"
+            className="mb-3 grid grid-cols-2 sm:grid-cols-4 gap-2 w-full flex-shrink-0"
           >
             {quickQuestions.map((q, index) => {
               const Icon = q.icon;
@@ -480,22 +492,32 @@ const AskMode = () => {
         )}
 
         {/* Input Form */}
-        <form onSubmit={handleSubmit} className="relative max-w-7xl mx-auto w-full flex-shrink-0">
-          <div className="flex items-center space-x-2">
-            <input
+        <form onSubmit={handleSubmit} className="relative w-full flex-shrink-0">
+          <div className="flex items-end space-x-2">
+            <textarea
               ref={inputRef}
-              type="text"
               value={input}
-              onChange={(e) => setInput(e.target.value)}
+              onChange={(e) => {
+                setInput(e.target.value);
+                adjustTextareaHeight();
+              }}
+              onKeyDown={(e) => {
+                if (e.key === 'Enter' && !e.shiftKey) {
+                  e.preventDefault();
+                  handleSubmit(e);
+                }
+              }}
               placeholder={`Ask ${currentMode.label} question...`}
-              className={`flex-1 px-5 py-3 ${isDark ? 'bg-gray-800 border-gray-700 text-gray-100 placeholder-gray-500' : 'bg-white border-gray-300 text-gray-900 placeholder-gray-400'} border rounded-xl shadow-lg focus:ring-2 focus:ring-${currentMode.value === 'general' ? 'blue' : currentMode.value === 'neet' ? 'green' : 'purple'}-400 outline-none text-sm transition-all`}
+              rows="1"
+              className={`flex-1 px-5 py-3 overflow-y-auto ${isDark ? 'bg-gray-800 border-gray-700 text-gray-100 placeholder-gray-500' : 'bg-white border-gray-300 text-gray-900 placeholder-gray-400'} border rounded-xl shadow-lg focus:ring-2 focus:ring-${currentMode.value === 'general' ? 'blue' : currentMode.value === 'neet' ? 'green' : 'purple'}-400 outline-none text-sm transition-all resize-none overflow-hidden`}
+              style={{ minHeight: '48px', maxHeight: '200px' }}
               disabled={isLoading}
             />
             <button
               type="submit"
               disabled={!input.trim() || isLoading}
               className={`p-3 ${currentMode.color} ${currentMode.hoverColor} text-white rounded-xl hover:shadow-lg disabled:opacity-50 disabled:cursor-not-allowed transition-all flex-shrink-0`}
-              title="Send message"
+              title="Send message (Enter)"
             >
               {isLoading ? (
                 <Loader2 className="w-5 h-5 animate-spin" />
