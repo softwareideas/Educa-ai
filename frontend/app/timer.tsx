@@ -61,14 +61,14 @@ export default function Timer() {
   return (
     <View style={styles.root}>
       <SafeAreaView style={{ flex: 1 }}>
-        {/* Top bar */}
         <View style={styles.topBar}>
           <TouchableOpacity
             style={styles.iconBtn}
             onPress={() => router.back()}
             testID="timer-close-button"
+            activeOpacity={0.8}
           >
-            <Ionicons name="close" size={22} color="#000" />
+            <Ionicons name="close" size={22} color="#1A1B25" />
           </TouchableOpacity>
           <Text style={styles.title} testID="timer-title">
             {habit?.title ?? "Meditation"}
@@ -77,12 +77,16 @@ export default function Timer() {
             style={styles.iconBtn}
             onPress={() => setRunning((r) => !r)}
             testID="timer-pause-button"
+            activeOpacity={0.8}
           >
-            <Ionicons name={running ? "pause" : "play"} size={20} color="#000" />
+            <Ionicons
+              name={running ? "pause" : "play"}
+              size={20}
+              color="#1A1B25"
+            />
           </TouchableOpacity>
         </View>
 
-        {/* Mascot */}
         <View style={styles.mascotWrap}>
           <Image
             source={{
@@ -93,7 +97,6 @@ export default function Timer() {
           />
         </View>
 
-        {/* Timer */}
         <View style={styles.timerWrap} testID="timer-display">
           <Text style={styles.timerText}>
             {m}
@@ -103,17 +106,17 @@ export default function Timer() {
           </Text>
         </View>
 
-        {/* Tips */}
         <View style={styles.tips}>
           {TIPS.map((t, i) => (
             <View key={i} style={styles.tipRow} testID={`tip-${i}`}>
-              <Ionicons name={t.icon as any} size={18} color="#000" />
+              <View style={styles.tipIcon}>
+                <Ionicons name={t.icon as any} size={18} color="#1A1B25" />
+              </View>
               <Text style={styles.tipText}>{t.text}</Text>
             </View>
           ))}
         </View>
 
-        {/* Finish */}
         <View style={styles.footer}>
           <TouchableOpacity
             style={styles.finishBtn}
@@ -139,23 +142,26 @@ const styles = StyleSheet.create({
     paddingTop: 8,
   },
   iconBtn: {
-    width: 42,
-    height: 42,
-    borderRadius: 21,
+    width: 44,
+    height: 44,
+    borderRadius: 22,
     backgroundColor: "#fff",
-    borderWidth: 2,
-    borderColor: "#000",
     alignItems: "center",
     justifyContent: "center",
+    shadowColor: "#0B5D45",
+    shadowOffset: { width: 0, height: 6 },
+    shadowOpacity: 0.18,
+    shadowRadius: 12,
+    elevation: 4,
   },
-  title: { fontSize: 20, fontWeight: "900", color: "#000" },
-  mascotWrap: { alignItems: "center", justifyContent: "center", marginTop: 12 },
+  title: { fontSize: 20, fontWeight: "900", color: "#1A1B25" },
+  mascotWrap: { alignItems: "center", justifyContent: "center", marginTop: 8 },
   mascot: { width: width * 0.7, height: width * 0.7 },
   timerWrap: { alignItems: "center", marginTop: 4 },
   timerText: {
     fontSize: 56,
     fontWeight: "900",
-    color: "#000",
+    color: "#1A1B25",
     letterSpacing: -2,
   },
   timerUnit: { fontSize: 28, fontWeight: "800" },
@@ -163,20 +169,26 @@ const styles = StyleSheet.create({
   tips: {
     paddingHorizontal: 24,
     marginTop: 22,
-    gap: 10,
+    gap: 12,
   },
   tipRow: {
     flexDirection: "row",
     alignItems: "center",
     gap: 12,
-    backgroundColor: "rgba(255,255,255,0.45)",
+    backgroundColor: "rgba(255,255,255,0.55)",
     borderRadius: 999,
-    paddingHorizontal: 18,
-    paddingVertical: 14,
-    borderWidth: 2,
-    borderColor: "#000",
+    paddingHorizontal: 12,
+    paddingVertical: 10,
   },
-  tipText: { fontSize: 14, fontWeight: "700", color: "#000" },
+  tipIcon: {
+    width: 36,
+    height: 36,
+    borderRadius: 18,
+    backgroundColor: "#fff",
+    alignItems: "center",
+    justifyContent: "center",
+  },
+  tipText: { fontSize: 14, fontWeight: "700", color: "#1A1B25" },
 
   footer: {
     position: "absolute",
@@ -185,12 +197,15 @@ const styles = StyleSheet.create({
     bottom: 24,
   },
   finishBtn: {
-    backgroundColor: "#fff",
+    backgroundColor: "#1A1B25",
     borderRadius: 999,
-    paddingVertical: 18,
+    paddingVertical: 20,
     alignItems: "center",
-    borderWidth: 2,
-    borderColor: "#000",
+    shadowColor: "#000",
+    shadowOffset: { width: 0, height: 10 },
+    shadowOpacity: 0.3,
+    shadowRadius: 18,
+    elevation: 10,
   },
-  finishText: { color: "#000", fontWeight: "900", fontSize: 18 },
+  finishText: { color: "#fff", fontWeight: "900", fontSize: 18, letterSpacing: 0.3 },
 });

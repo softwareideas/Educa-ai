@@ -25,6 +25,7 @@ export type Habit = {
   icon: string; // Ionicons name
   durationMin: number;
   done: boolean;
+  size: "tall" | "short"; // for masonry layout
 };
 
 type Ctx = {
@@ -47,6 +48,7 @@ const seed: Habit[] = [
     icon: "book",
     durationMin: 20,
     done: false,
+    size: "tall",
   },
   {
     id: "2",
@@ -56,6 +58,7 @@ const seed: Habit[] = [
     icon: "home",
     durationMin: 10,
     done: false,
+    size: "short",
   },
   {
     id: "3",
@@ -65,6 +68,7 @@ const seed: Habit[] = [
     icon: "code-slash",
     durationMin: 60,
     done: true,
+    size: "short",
   },
   {
     id: "4",
@@ -74,6 +78,7 @@ const seed: Habit[] = [
     icon: "balloon",
     durationMin: 15,
     done: false,
+    size: "tall",
   },
   {
     id: "5",
@@ -83,6 +88,7 @@ const seed: Habit[] = [
     icon: "wallet",
     durationMin: 10,
     done: false,
+    size: "tall",
   },
   {
     id: "6",
@@ -92,6 +98,7 @@ const seed: Habit[] = [
     icon: "alarm",
     durationMin: 480,
     done: false,
+    size: "short",
   },
   {
     id: "7",
@@ -101,6 +108,7 @@ const seed: Habit[] = [
     icon: "leaf",
     durationMin: 35,
     done: false,
+    size: "tall",
   },
 ];
 
@@ -111,7 +119,12 @@ export function HabitProvider({ children }: { children: ReactNode }) {
   const addHabit: Ctx["addHabit"] = (h) => {
     setHabits((prev) => [
       ...prev,
-      { ...h, id: Date.now().toString(), done: false },
+      {
+        ...h,
+        id: Date.now().toString(),
+        done: false,
+        size: prev.length % 2 === 0 ? "tall" : "short",
+      },
     ]);
   };
 

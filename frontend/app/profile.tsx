@@ -33,23 +33,29 @@ export default function Profile() {
   return (
     <View style={styles.root}>
       <SafeAreaView style={{ flex: 1 }}>
-        {/* Header */}
         <View style={styles.header}>
           <TouchableOpacity
             style={styles.iconBtn}
             onPress={() => router.back()}
             testID="profile-back-button"
+            activeOpacity={0.8}
           >
-            <Ionicons name="chevron-back" size={22} color="#000" />
+            <Ionicons name="chevron-back" size={22} color="#1A1B25" />
           </TouchableOpacity>
           <Text style={styles.headerTitle}>Your stats</Text>
-          <TouchableOpacity style={styles.iconBtn} testID="profile-settings-button">
-            <Ionicons name="settings-outline" size={20} color="#000" />
+          <TouchableOpacity
+            style={styles.iconBtn}
+            testID="profile-settings-button"
+            activeOpacity={0.8}
+          >
+            <Ionicons name="settings-outline" size={20} color="#1A1B25" />
           </TouchableOpacity>
         </View>
 
-        <ScrollView contentContainerStyle={styles.body} showsVerticalScrollIndicator={false}>
-          {/* Mascot card */}
+        <ScrollView
+          contentContainerStyle={styles.body}
+          showsVerticalScrollIndicator={false}
+        >
           <View style={styles.mascotCard}>
             <Image
               source={{
@@ -62,36 +68,53 @@ export default function Profile() {
             <Text style={styles.subtitle}>Crushing your habits</Text>
           </View>
 
-          {/* Stats grid */}
           <View style={styles.statsRow}>
-            <View style={[styles.statCard, { backgroundColor: "#EF476F" }]}>
-              <Ionicons name="flame" size={22} color="#fff" />
+            <View
+              style={[
+                styles.statCard,
+                { backgroundColor: "#EF476F", shadowColor: "#EF476F" },
+              ]}
+            >
+              <Ionicons name="flame" size={24} color="#fff" />
               <Text style={[styles.statNum, { color: "#fff" }]}>{streak}</Text>
-              <Text style={[styles.statLabel, { color: "#fff" }]}>Day streak</Text>
+              <Text style={[styles.statLabel, { color: "#fff" }]}>
+                Day streak
+              </Text>
             </View>
-            <View style={[styles.statCard, { backgroundColor: "#FFD166" }]}>
-              <Ionicons name="checkmark-done" size={22} color="#000" />
-              <Text style={styles.statNum}>{done}/{total}</Text>
+            <View
+              style={[
+                styles.statCard,
+                { backgroundColor: "#FFD166", shadowColor: "#FFD166" },
+              ]}
+            >
+              <Ionicons name="checkmark-done" size={24} color="#1A1B25" />
+              <Text style={styles.statNum}>
+                {done}/{total}
+              </Text>
               <Text style={styles.statLabel}>Today</Text>
             </View>
           </View>
 
-          {/* Completion rate */}
           <View style={styles.rateCard} testID="completion-rate-card">
             <View style={{ flex: 1 }}>
               <Text style={styles.rateLabel}>Completion rate</Text>
               <Text style={styles.rateNum}>{rate}%</Text>
             </View>
             <View style={styles.rateBarOuter}>
-              <View style={[styles.rateBarInner, { width: `${rate}%` }]} />
+              <View
+                style={[styles.rateBarInner, { width: `${rate}%` as any }]}
+              />
             </View>
           </View>
 
-          {/* Achievements */}
           <Text style={styles.sectionTitle}>Achievements</Text>
           <View style={styles.achGrid}>
             {ACHIEVEMENTS.map((a, i) => (
-              <View key={i} style={styles.achCard} testID={`achievement-${i}`}>
+              <View
+                key={i}
+                style={[styles.achCard, { shadowColor: a.color }]}
+                testID={`achievement-${i}`}
+              >
                 <View style={[styles.achIcon, { backgroundColor: a.color }]}>
                   <Ionicons name={a.icon as any} size={24} color="#fff" />
                 </View>
@@ -108,7 +131,7 @@ export default function Profile() {
 }
 
 const styles = StyleSheet.create({
-  root: { flex: 1, backgroundColor: "#F8F9FA" },
+  root: { flex: 1, backgroundColor: "#F4F4F8" },
   header: {
     flexDirection: "row",
     alignItems: "center",
@@ -117,69 +140,90 @@ const styles = StyleSheet.create({
     paddingTop: 8,
     paddingBottom: 8,
   },
-  headerTitle: { fontSize: 20, fontWeight: "900" },
+  headerTitle: { fontSize: 20, fontWeight: "900", color: "#1A1B25" },
   iconBtn: {
-    width: 42,
-    height: 42,
-    borderRadius: 21,
+    width: 44,
+    height: 44,
+    borderRadius: 22,
     backgroundColor: "#fff",
-    borderWidth: 2,
-    borderColor: "#000",
     alignItems: "center",
     justifyContent: "center",
+    shadowColor: "#1A1B25",
+    shadowOffset: { width: 0, height: 4 },
+    shadowOpacity: 0.06,
+    shadowRadius: 10,
+    elevation: 3,
   },
   body: { paddingHorizontal: 24 },
   mascotCard: {
     backgroundColor: "#FFE89A",
-    borderRadius: 28,
+    borderRadius: 32,
     paddingVertical: 18,
     alignItems: "center",
-    borderWidth: 2,
-    borderColor: "#000",
     marginTop: 8,
+    shadowColor: "#FFD166",
+    shadowOffset: { width: 0, height: 12 },
+    shadowOpacity: 0.35,
+    shadowRadius: 20,
+    elevation: 8,
   },
   mascot: { width: width * 0.55, height: width * 0.55 },
-  name: { fontSize: 28, fontWeight: "900", color: "#000", marginTop: 4 },
-  subtitle: { fontSize: 14, fontWeight: "600", color: "#444", marginBottom: 12 },
+  name: { fontSize: 28, fontWeight: "900", color: "#1A1B25", marginTop: 4 },
+  subtitle: {
+    fontSize: 14,
+    fontWeight: "600",
+    color: "rgba(26,27,37,0.7)",
+    marginBottom: 12,
+  },
 
-  statsRow: { flexDirection: "row", gap: 12, marginTop: 16 },
+  statsRow: { flexDirection: "row", gap: 14, marginTop: 18 },
   statCard: {
     flex: 1,
-    borderRadius: 24,
+    borderRadius: 26,
     padding: 18,
-    borderWidth: 2,
-    borderColor: "#000",
-    minHeight: 120,
+    minHeight: 130,
     justifyContent: "space-between",
+    shadowOffset: { width: 0, height: 10 },
+    shadowOpacity: 0.3,
+    shadowRadius: 16,
+    elevation: 6,
   },
-  statNum: { fontSize: 30, fontWeight: "900", color: "#000", marginTop: 6 },
-  statLabel: { fontSize: 13, fontWeight: "700", color: "#000" },
+  statNum: {
+    fontSize: 32,
+    fontWeight: "900",
+    color: "#1A1B25",
+    marginTop: 6,
+    letterSpacing: -1,
+  },
+  statLabel: { fontSize: 13, fontWeight: "700", color: "#1A1B25" },
 
   rateCard: {
     flexDirection: "row",
     alignItems: "center",
     backgroundColor: "#fff",
-    borderRadius: 24,
-    padding: 18,
-    borderWidth: 2,
-    borderColor: "#000",
+    borderRadius: 26,
+    padding: 20,
     marginTop: 14,
     gap: 14,
+    shadowColor: "#1A1B25",
+    shadowOffset: { width: 0, height: 6 },
+    shadowOpacity: 0.06,
+    shadowRadius: 14,
+    elevation: 3,
   },
-  rateLabel: { fontSize: 13, fontWeight: "700", color: "#444" },
-  rateNum: { fontSize: 28, fontWeight: "900", color: "#000" },
+  rateLabel: { fontSize: 13, fontWeight: "700", color: "#5A5C72" },
+  rateNum: { fontSize: 30, fontWeight: "900", color: "#1A1B25", letterSpacing: -1 },
   rateBarOuter: {
     flex: 1.2,
     height: 14,
-    backgroundColor: "#E5E5E5",
+    backgroundColor: "#EFEFF4",
     borderRadius: 999,
-    borderWidth: 2,
-    borderColor: "#000",
     overflow: "hidden",
   },
   rateBarInner: {
     height: "100%",
     backgroundColor: "#06D6A0",
+    borderRadius: 999,
   },
 
   sectionTitle: {
@@ -187,29 +231,29 @@ const styles = StyleSheet.create({
     fontWeight: "800",
     textTransform: "uppercase",
     letterSpacing: 1,
-    color: "#444",
-    marginTop: 22,
-    marginBottom: 10,
+    color: "#5A5C72",
+    marginTop: 24,
+    marginBottom: 12,
   },
-  achGrid: { flexDirection: "row", flexWrap: "wrap", gap: 12 },
+  achGrid: { flexDirection: "row", flexWrap: "wrap", gap: 14 },
   achCard: {
-    width: (width - 24 * 2 - 12) / 2,
+    width: (width - 24 * 2 - 14) / 2,
     backgroundColor: "#fff",
-    borderRadius: 22,
-    paddingVertical: 18,
+    borderRadius: 24,
+    paddingVertical: 22,
     alignItems: "center",
-    borderWidth: 2,
-    borderColor: "#000",
+    shadowOffset: { width: 0, height: 8 },
+    shadowOpacity: 0.15,
+    shadowRadius: 16,
+    elevation: 4,
   },
   achIcon: {
-    width: 52,
-    height: 52,
-    borderRadius: 26,
+    width: 56,
+    height: 56,
+    borderRadius: 28,
     alignItems: "center",
     justifyContent: "center",
-    borderWidth: 2,
-    borderColor: "#000",
-    marginBottom: 8,
+    marginBottom: 10,
   },
-  achLabel: { fontSize: 14, fontWeight: "800", color: "#000" },
+  achLabel: { fontSize: 14, fontWeight: "800", color: "#1A1B25" },
 });

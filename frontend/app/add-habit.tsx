@@ -59,6 +59,7 @@ export default function AddHabit() {
       color,
       icon,
       durationMin: parseInt(duration, 10) || 10,
+      size: "tall",
     });
     router.back();
   };
@@ -72,43 +73,48 @@ export default function AddHabit() {
         >
           <TouchableWithoutFeedback onPress={Keyboard.dismiss}>
             <View style={{ flex: 1 }}>
-              {/* Header */}
               <View style={styles.header}>
                 <TouchableOpacity
                   style={styles.iconBtn}
                   onPress={() => router.back()}
                   testID="add-close-button"
+                  activeOpacity={0.8}
                 >
-                  <Ionicons name="close" size={22} color="#000" />
+                  <Ionicons name="close" size={22} color="#1A1B25" />
                 </TouchableOpacity>
                 <Text style={styles.headerTitle}>New habit</Text>
-                <View style={{ width: 42 }} />
+                <View style={{ width: 44 }} />
               </View>
 
               <ScrollView
                 contentContainerStyle={styles.body}
                 keyboardShouldPersistTaps="handled"
+                showsVerticalScrollIndicator={false}
               >
                 {/* Preview */}
                 <View
                   style={[
                     styles.preview,
-                    { backgroundColor: COLOR_MAP[color] },
+                    {
+                      backgroundColor: COLOR_MAP[color],
+                      shadowColor: COLOR_MAP[color],
+                    },
                   ]}
                   testID="add-preview"
                 >
                   <View style={styles.previewIconWrap}>
-                    <Ionicons name={icon as any} size={26} color="#000" />
+                    <Ionicons name={icon as any} size={26} color="#1A1B25" />
                   </View>
-                  <Text style={styles.previewTitle} numberOfLines={1}>
-                    {title.trim() || "Your habit"}
-                  </Text>
-                  <Text style={styles.previewSub} numberOfLines={1}>
-                    {subtitle.trim() || "Short description"}
-                  </Text>
+                  <View>
+                    <Text style={styles.previewTitle} numberOfLines={1}>
+                      {title.trim() || "Your habit"}
+                    </Text>
+                    <Text style={styles.previewSub} numberOfLines={1}>
+                      {subtitle.trim() || "Short description"}
+                    </Text>
+                  </View>
                 </View>
 
-                {/* Title */}
                 <Text style={styles.label}>Title</Text>
                 <TextInput
                   value={title}
@@ -119,7 +125,6 @@ export default function AddHabit() {
                   testID="add-title-input"
                 />
 
-                {/* Subtitle */}
                 <Text style={styles.label}>Description</Text>
                 <TextInput
                   value={subtitle}
@@ -130,7 +135,6 @@ export default function AddHabit() {
                   testID="add-subtitle-input"
                 />
 
-                {/* Duration */}
                 <Text style={styles.label}>Duration (minutes)</Text>
                 <TextInput
                   value={duration}
@@ -140,7 +144,6 @@ export default function AddHabit() {
                   testID="add-duration-input"
                 />
 
-                {/* Color picker */}
                 <Text style={styles.label}>Color</Text>
                 <View style={styles.row}>
                   {COLOR_OPTIONS.map((c) => (
@@ -153,11 +156,14 @@ export default function AddHabit() {
                         color === c && styles.colorDotActive,
                       ]}
                       testID={`color-${c}`}
-                    />
+                    >
+                      {color === c && (
+                        <Ionicons name="checkmark" size={20} color="#fff" />
+                      )}
+                    </TouchableOpacity>
                   ))}
                 </View>
 
-                {/* Icon picker */}
                 <Text style={styles.label}>Icon</Text>
                 <View style={styles.iconGrid}>
                   {ICON_OPTIONS.map((ic) => (
@@ -173,19 +179,18 @@ export default function AddHabit() {
                       <Ionicons
                         name={ic as any}
                         size={22}
-                        color={icon === ic ? "#fff" : "#000"}
+                        color={icon === ic ? "#fff" : "#1A1B25"}
                       />
                     </TouchableOpacity>
                   ))}
                 </View>
 
-                <View style={{ height: 24 }} />
+                <View style={{ height: 40 }} />
               </ScrollView>
 
-              {/* Save */}
               <View style={styles.footer}>
                 <TouchableOpacity
-                  style={[styles.save, !canSave && { opacity: 0.4 }]}
+                  style={[styles.save, !canSave && { opacity: 0.45 }]}
                   onPress={handleSave}
                   disabled={!canSave}
                   testID="add-save-button"
@@ -203,7 +208,7 @@ export default function AddHabit() {
 }
 
 const styles = StyleSheet.create({
-  root: { flex: 1, backgroundColor: "#F8F9FA" },
+  root: { flex: 1, backgroundColor: "#F4F4F8" },
   header: {
     flexDirection: "row",
     alignItems: "center",
@@ -212,93 +217,117 @@ const styles = StyleSheet.create({
     paddingTop: 8,
     paddingBottom: 8,
   },
-  headerTitle: { fontSize: 20, fontWeight: "900" },
+  headerTitle: { fontSize: 20, fontWeight: "900", color: "#1A1B25" },
   iconBtn: {
-    width: 42,
-    height: 42,
-    borderRadius: 21,
+    width: 44,
+    height: 44,
+    borderRadius: 22,
     backgroundColor: "#fff",
-    borderWidth: 2,
-    borderColor: "#000",
     alignItems: "center",
     justifyContent: "center",
+    shadowColor: "#1A1B25",
+    shadowOffset: { width: 0, height: 4 },
+    shadowOpacity: 0.06,
+    shadowRadius: 10,
+    elevation: 3,
   },
   body: { paddingHorizontal: 24, paddingTop: 8 },
   preview: {
-    height: 130,
-    borderRadius: 24,
-    borderWidth: 2,
-    borderColor: "#000",
-    padding: 16,
+    height: 140,
+    borderRadius: 28,
+    padding: 18,
     justifyContent: "space-between",
     marginBottom: 18,
+    shadowOffset: { width: 0, height: 12 },
+    shadowOpacity: 0.25,
+    shadowRadius: 18,
+    elevation: 8,
   },
   previewIconWrap: {
-    width: 40,
-    height: 40,
-    borderRadius: 12,
-    backgroundColor: "rgba(0,0,0,0.1)",
+    width: 42,
+    height: 42,
+    borderRadius: 14,
+    backgroundColor: "rgba(255,255,255,0.5)",
     alignItems: "center",
     justifyContent: "center",
   },
-  previewTitle: { fontSize: 22, fontWeight: "900", color: "#000" },
-  previewSub: { fontSize: 13, fontWeight: "600", color: "rgba(0,0,0,0.7)" },
+  previewTitle: { fontSize: 22, fontWeight: "900", color: "#1A1B25" },
+  previewSub: {
+    fontSize: 13,
+    fontWeight: "600",
+    color: "rgba(26,27,37,0.7)",
+    marginTop: 2,
+  },
   label: {
     fontSize: 12,
     fontWeight: "800",
     textTransform: "uppercase",
     letterSpacing: 1,
-    color: "#444",
-    marginTop: 14,
-    marginBottom: 8,
+    color: "#5A5C72",
+    marginTop: 18,
+    marginBottom: 10,
   },
   input: {
     backgroundColor: "#fff",
-    borderWidth: 2,
-    borderColor: "#000",
-    borderRadius: 16,
-    paddingHorizontal: 16,
-    paddingVertical: 14,
+    borderRadius: 18,
+    paddingHorizontal: 18,
+    paddingVertical: 16,
     fontSize: 16,
     fontWeight: "600",
-    color: "#000",
+    color: "#1A1B25",
+    shadowColor: "#1A1B25",
+    shadowOffset: { width: 0, height: 4 },
+    shadowOpacity: 0.05,
+    shadowRadius: 10,
+    elevation: 2,
   },
-  row: { flexDirection: "row", gap: 12, flexWrap: "wrap" },
+  row: { flexDirection: "row", gap: 14, flexWrap: "wrap" },
   colorDot: {
-    width: 44,
-    height: 44,
-    borderRadius: 22,
-    borderWidth: 2,
-    borderColor: "#000",
-  },
-  colorDotActive: {
-    borderWidth: 4,
-    transform: [{ scale: 1.1 }],
-  },
-  iconGrid: { flexDirection: "row", flexWrap: "wrap", gap: 10 },
-  iconCell: {
-    width: 52,
-    height: 52,
-    borderRadius: 16,
-    backgroundColor: "#fff",
-    borderWidth: 2,
-    borderColor: "#000",
+    width: 48,
+    height: 48,
+    borderRadius: 24,
     alignItems: "center",
     justifyContent: "center",
+    shadowColor: "#1A1B25",
+    shadowOffset: { width: 0, height: 4 },
+    shadowOpacity: 0.12,
+    shadowRadius: 8,
+    elevation: 3,
   },
-  iconCellActive: { backgroundColor: "#000" },
+  colorDotActive: { transform: [{ scale: 1.12 }] },
+  iconGrid: { flexDirection: "row", flexWrap: "wrap", gap: 12 },
+  iconCell: {
+    width: 54,
+    height: 54,
+    borderRadius: 18,
+    backgroundColor: "#fff",
+    alignItems: "center",
+    justifyContent: "center",
+    shadowColor: "#1A1B25",
+    shadowOffset: { width: 0, height: 4 },
+    shadowOpacity: 0.06,
+    shadowRadius: 8,
+    elevation: 2,
+  },
+  iconCellActive: {
+    backgroundColor: "#1A1B25",
+    shadowOpacity: 0.18,
+  },
   footer: {
     paddingHorizontal: 24,
     paddingTop: 8,
     paddingBottom: 12,
   },
   save: {
-    backgroundColor: "#0A2463",
+    backgroundColor: "#5468FF",
     borderRadius: 999,
-    paddingVertical: 18,
+    paddingVertical: 20,
     alignItems: "center",
-    borderWidth: 2,
-    borderColor: "#000",
+    shadowColor: "#5468FF",
+    shadowOffset: { width: 0, height: 10 },
+    shadowOpacity: 0.4,
+    shadowRadius: 18,
+    elevation: 10,
   },
-  saveText: { color: "#fff", fontSize: 17, fontWeight: "800" },
+  saveText: { color: "#fff", fontSize: 17, fontWeight: "800", letterSpacing: 0.3 },
 });
