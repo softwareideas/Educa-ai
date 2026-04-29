@@ -74,6 +74,7 @@ export default function Home() {
         <ScrollView
           horizontal
           showsHorizontalScrollIndicator={false}
+          style={styles.weekScroll}
           contentContainerStyle={styles.weekRow}
         >
           {week.map((d, i) => {
@@ -309,10 +310,17 @@ const styles = StyleSheet.create({
     borderRadius: 4,
     backgroundColor: "#EF476F",
   },
+  weekScroll: {
+    flexGrow: 0,
+    flexShrink: 0,
+    height: 110,
+  },
   weekRow: {
     paddingHorizontal: H_PAD,
     gap: 10,
+    paddingTop: 6,
     paddingBottom: 20,
+    alignItems: "center",
   },
   dayPill: {
     width: 60,
