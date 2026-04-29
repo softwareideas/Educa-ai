@@ -161,7 +161,14 @@ export default function Home() {
               <Ionicons name="home" size={24} color="#1A1B25" />
             </TouchableOpacity>
 
-            <View style={{ width: 78 }} />
+            <TouchableOpacity
+              style={styles.fab}
+              onPress={() => router.push("/add-habit")}
+              testID="nav-add-button"
+              activeOpacity={0.85}
+            >
+              <Ionicons name="add" size={32} color="#fff" />
+            </TouchableOpacity>
 
             <TouchableOpacity
               style={styles.navBtn}
@@ -174,15 +181,6 @@ export default function Home() {
               </View>
             </TouchableOpacity>
           </View>
-
-          <TouchableOpacity
-            style={styles.fab}
-            onPress={() => router.push("/add-habit")}
-            testID="nav-add-button"
-            activeOpacity={0.85}
-          >
-            <Ionicons name="add" size={36} color="#fff" />
-          </TouchableOpacity>
         </View>
       </SafeAreaView>
     </View>
@@ -223,26 +221,22 @@ function HabitCard({
         <View
           style={[
             styles.iconBox,
-            {
-              backgroundColor: dark
-                ? "rgba(255,255,255,0.22)"
-                : "rgba(255,255,255,0.55)",
-            },
+            { backgroundColor: dark ? "#FFFFFF" : "#1A1B25" },
           ]}
         >
-          <Ionicons name={habit.icon as any} size={22} color={textColor} />
+          <Ionicons
+            name={habit.icon as any}
+            size={22}
+            color={dark ? "#1A1B25" : "#FFFFFF"}
+          />
         </View>
         <TouchableOpacity
           onPress={onToggle}
           style={[
             styles.checkBox,
-            {
-              backgroundColor: habit.done
-                ? "#1A1B25"
-                : dark
-                ? "rgba(255,255,255,0.25)"
-                : "rgba(255,255,255,0.6)",
-            },
+            habit.done
+              ? { backgroundColor: "#1A1B25", borderColor: "#1A1B25" }
+              : { backgroundColor: "transparent", borderColor: textColor },
           ]}
           testID={`habit-toggle-${habit.id}`}
           hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}
@@ -392,6 +386,7 @@ const styles = StyleSheet.create({
     width: 28,
     height: 28,
     borderRadius: 14,
+    borderWidth: 2,
     alignItems: "center",
     justifyContent: "center",
   },
@@ -409,7 +404,6 @@ const styles = StyleSheet.create({
     right: 0,
     paddingHorizontal: H_PAD,
     paddingBottom: 22,
-    alignItems: "center",
   },
   navBar: {
     flexDirection: "row",
@@ -417,7 +411,7 @@ const styles = StyleSheet.create({
     justifyContent: "space-between",
     backgroundColor: "#FFFFFF",
     borderRadius: 999,
-    paddingHorizontal: 22,
+    paddingHorizontal: 14,
     paddingVertical: 10,
     width: "100%",
     shadowColor: "#1A1B25",
@@ -434,19 +428,17 @@ const styles = StyleSheet.create({
     justifyContent: "center",
   },
   fab: {
-    position: "absolute",
-    bottom: 6,
-    width: 70,
-    height: 70,
-    borderRadius: 35,
+    width: 60,
+    height: 60,
+    borderRadius: 30,
     backgroundColor: "#5468FF",
     alignItems: "center",
     justifyContent: "center",
     shadowColor: "#5468FF",
-    shadowOffset: { width: 0, height: 10 },
-    shadowOpacity: 0.45,
-    shadowRadius: 18,
-    elevation: 12,
+    shadowOffset: { width: 0, height: 8 },
+    shadowOpacity: 0.4,
+    shadowRadius: 14,
+    elevation: 10,
   },
   avatar: {
     width: 42,
