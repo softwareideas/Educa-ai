@@ -1,0 +1,158 @@
+{
+  "theme": "LIGHT",
+  "archetype": "6 (Vibrant Play) with Neo-Brutalist Y2K influences",
+  "design_philosophy": "A playful, vibrant, and tactile neo-retro cartoon aesthetic. Emphasizes bold typography, vivid block colors with sharp contrasts, thick borders, and clear visual hierarchy. Prioritizes a friction-less, gamified habit completion experience over clinical data tracking. It should feel like a colorful, engaging toy.",
+  "colors": {
+    "backgrounds": {
+      "app": "#F8F9FA",
+      "card_yellow": "#FFD166",
+      "card_green": "#06D6A0",
+      "card_gray": "#E5E5E5",
+      "card_blue": "#118AB2",
+      "card_pink": "#EF476F",
+      "card_sky": "#4CC9F0",
+      "onboarding_blue": "#0A2463",
+      "timer_green": "#06D6A0"
+    },
+    "text": {
+      "primary": "#000000",
+      "secondary": "#495057",
+      "inverse": "#FFFFFF",
+      "on_blue": "#FFFFFF",
+      "on_green": "#000000"
+    },
+    "borders": {
+      "primary": "#000000",
+      "subtle": "#DEE2E6"
+    },
+    "accents": {
+      "brand_primary": "#0A2463",
+      "brand_secondary": "#EF476F"
+    }
+  },
+  "typography": {
+    "heading_font": "System (e.g., sans-serif-black, black weight)",
+    "body_font": "System (e.g., sans-serif, regular)",
+    "scale": {
+      "h1": "text-4xl font-black tracking-tighter",
+      "h2": "text-3xl font-extrabold tracking-tight",
+      "h3": "text-2xl font-bold tracking-tight",
+      "body": "text-base font-medium",
+      "small": "text-sm font-semibold",
+      "overline": "text-xs font-bold uppercase tracking-widest"
+    }
+  },
+  "layout_and_spacing": {
+    "screen_padding": "p-6",
+    "card_padding": "p-4",
+    "bento_gap": "gap-4",
+    "corner_radius": {
+      "cards": "rounded-3xl",
+      "buttons": "rounded-full",
+      "pills": "rounded-full"
+    },
+    "shadows": {
+      "card_shadow": "shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]",
+      "button_shadow": "shadow-[2px_2px_0px_0px_rgba(0,0,0,1)]"
+    }
+  },
+  "components": {
+    "buttons": {
+      "primary": "bg-[#0A2463] text-white rounded-full py-4 px-8 font-bold text-lg border-2 border-black",
+      "secondary": "bg-white text-black rounded-full py-3 px-6 font-bold text-base border-2 border-black"
+    },
+    "cards": {
+      "habit_card": "flex-1 rounded-3xl p-4 border-2 border-black overflow-hidden flex flex-col justify-between aspect-square m-2",
+      "timer_card": "bg-white rounded-3xl p-6 border-2 border-black m-4"
+    },
+    "date_selector": {
+      "container": "flex flex-row space-x-2 overflow-x-auto pb-4",
+      "pill_active": "bg-black text-white rounded-full px-4 py-3 border-2 border-black",
+      "pill_inactive": "bg-white text-black rounded-full px-4 py-3 border-2 border-[#E5E5E5]"
+    },
+    "bottom_nav": {
+      "container": "bg-white border-t-2 border-black pt-4 pb-8 px-6 flex flex-row justify-around items-center absolute bottom-0 w-full"
+    }
+  },
+  "screens": {
+    "Onboarding": {
+      "description": "Splash screen with vibrant blue background, massive bold text, mascot, and primary CTA.",
+      "layout": "VStack, center aligned, flex-1, bg-[#0A2463]",
+      "elements": [
+        "Mascot Illustration (centered)",
+        "H1 'Build healthy habits with us' (white text)",
+        "Primary CTA 'Get Started'"
+      ]
+    },
+    "Home": {
+      "description": "Main dashboard showing weekly calendar and colorful 2-column habit grid.",
+      "layout": "ScrollView with sticky top header/greeting",
+      "elements": [
+        "Greeting 'Good morning, Diana'",
+        "Horizontal Scrollable Date Selector (Mon-Sun pills)",
+        "2-Column Masonry/Grid for Habit Cards",
+        "Habit Cards: Pre-seeded colors (yellow Reading, green Household, gray Programming, blue Positive thinking, pink Financial literacy, gray Sleep routine)",
+        "Bottom Nav (Home, +, Profile)"
+      ]
+    },
+    "AddHabit": {
+      "description": "Modal or screen to create a new habit. Playful form inputs.",
+      "elements": [
+        "Title Input (large font, borderless but bottom-lined)",
+        "Color Picker (horizontal list of vibrant circles)",
+        "Icon Picker",
+        "Save Button"
+      ]
+    },
+    "HabitDetail_Timer": {
+      "description": "Active habit state focusing on a countdown timer. Green background for focus.",
+      "layout": "VStack, bg-[#06D6A0] flex-1",
+      "elements": [
+        "Meditating Mascot Illustration",
+        "Massive Timer Display '34 min 46 s'",
+        "Tip Cards (scrollable horizontally or stacked)",
+        "Finish Button (floating bottom)"
+      ]
+    },
+    "ProfileStats": {
+      "description": "User statistics and achievements.",
+      "elements": [
+        "Celebrating Mascot",
+        "Streak Counter (large typography)",
+        "Completion Rate Card",
+        "Achievements Grid"
+      ]
+    }
+  },
+  "media": {
+    "mascot_onboarding": {
+      "url": "https://static.prod-images.emergentagent.com/jobs/a420d124-3f74-4590-a7cf-a7d05cf59cba/images/5787cb7dcb983eff545782b6e8d641d5d3bf2e36ecc97b9782f92b48a1bf82da.png",
+      "description": "Used on the Onboarding screen as the main hero visual. Shows a smiling, waving cartoon egg mascot on an electric blue background."
+    },
+    "mascot_meditating": {
+      "url": "https://static.prod-images.emergentagent.com/jobs/a420d124-3f74-4590-a7cf-a7d05cf59cba/images/76c92f3a6bfe1f015cd67eb2599d60bc29a0d1af9a60a6aa2b454d607d3fd507.png",
+      "description": "Used on the Habit Detail/Timer screen. Shows a meditating cartoon egg mascot on a vibrant lime green background."
+    },
+    "mascot_celebrating": {
+      "url": "https://static.prod-images.emergentagent.com/jobs/a420d124-3f74-4590-a7cf-a7d05cf59cba/images/86a359a083569087e014a2dd12485ffdff7acd8d7bc7dfd92047fc7a7a605933.png",
+      "description": "Used on the Profile/Stats screen or Success modal. Shows the mascot celebrating on a soft pastel yellow background."
+    }
+  },
+  "testing": {
+    "attribute": "testID",
+    "web_attribute": "data-testid",
+    "instructions": "All interactive elements (buttons, inputs, cards) must include a testID (and/or data-testid if required by environment) attribute using kebab-case role-based naming (e.g., testID='onboarding-get-started-button')."
+  },
+  "instructions_to_main_agent": [
+    "This is a React Native Expo application. Use standard React Native components (View, Text, ScrollView, TouchableOpacity, Image).",
+    "Assume NativeWind is installed. Apply Tailwind utility classes via className.",
+    "For the 2-column habit grid, use a flex layout with flex-wrap or a FlatList with numColumns={2}.",
+    "Ensure the visual aesthetic leans neo-brutalist: thick black borders (`border-2 border-black`), sharp offset shadows if custom styling permits, and vibrant solid colors. Use rounded-3xl for cards to match the cartoon aesthetic.",
+    "The Onboarding screen must feature the `mascot_onboarding` image on a solid blue background that matches the image's background color.",
+    "The Habit detail timer screen must feature the `mascot_meditating` image on a solid green background that matches the image's background color.",
+    "Implement navigation purely via state (e.g., tracking a `currentScreen` state) since it's a no-login pure UI app without complex persistence, or use React Navigation if it's the standard for the setup.",
+    "Provide pre-seeded state for habits matching the prompt exactly: Reading (yellow), Household (green), Programming (gray), Positive thinking (blue), Financial literacy (pink), Sleep routine (gray).",
+    "Make sure files end in .js as per instructions, not .tsx. Avoid using any SVGs inline unless they are standard icons (e.g., from Lucide React Native). The mascots are external image URLs provided in the media section.",
+    "Include standard test attributes: `testID` for React Native components (or `data-testid` where applicable) on all key navigational and interactive components."
+  ]
+}
